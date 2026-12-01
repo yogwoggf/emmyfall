@@ -4915,7 +4915,7 @@ _G.net = {}
 	function _G.net.readData(n) end
 	--- writeTable - shared - libs_sh/net.lua#L318
 	---@param t table The table to write
-	---@return any undefined Returns the size of the data in bytes
+	---@return number undefined Returns the size of the data in bytes
 	function _G.net.writeTable(t) end
 	--- getStreamProgress - shared - libs_sh/net.lua#L423
 	---@return number undefined The progress ratio 0-1
@@ -5016,7 +5016,7 @@ _G.net = {}
 	function _G.net.isStreaming() end
 	--- writeType - shared - libs_sh/net.lua#L297
 	---@param v any The object to write
-	---@return any undefined Returns the size of the data in bytes
+	---@return number undefined Returns the size of the data in bytes
 	function _G.net.writeType(v) end
 	--- writeDouble - shared - libs_sh/net.lua#L527
 	---@param t number The double to be written
@@ -8411,10 +8411,10 @@ _G.Wirelink = {}
 ---  For playing music there is `Bass` type. You can pause and set current playback time in it. If you're looking to apply DSP effects on present game sounds, use `Sound` instead.
 ---@class Bass
 _G.Bass = {}
-	--- getPan - client - libs_cl/bass.lua#L419
+	--- getPan - client - libs_cl/bass.lua#L420
 	---@return number undefined The pan. -1 to 1 for relative left to right
 	function _G.Bass:getPan() end
-	--- getBitsPerSample - client - libs_cl/bass.lua#L435
+	--- getBitsPerSample - client - libs_cl/bass.lua#L436
 	---@return number undefined Floating point number of bits per sample, or 0 if unknown.
 	function _G.Bass:getBitsPerSample() end
 	--- setPitch - client - libs_cl/bass.lua#L292
@@ -8423,7 +8423,7 @@ _G.Bass = {}
 	--- getPos - client - libs_cl/bass.lua#L311
 	---@return Vector undefined The position of the sound.
 	function _G.Bass:getPos() end
-	--- getTagsID3 - client - libs_cl/bass.lua#L471
+	--- getTagsID3 - client - libs_cl/bass.lua#L472
 	---@return table undefined A table containing the information, or nil if no information is available.
  (The table will always have the following keys, filled out based on what is available: "album", "artist", "comment", "genre", "id", "title", "year")
 	function _G.Bass:getTagsID3() end
@@ -8436,10 +8436,10 @@ _G.Bass = {}
 	--- setPos - client - libs_cl/bass.lua#L305
 	---@param pos Vector Where to position the sound.
 	function _G.Bass:setPos(pos) end
-	--- isOnline - client - libs_cl/bass.lua#L400
+	--- isOnline - client - libs_cl/bass.lua#L401
 	---@return boolean undefined Boolean of whether the sound is streamed online.
 	function _G.Bass:isOnline() end
-	--- getFlags - client - libs_cl/bass.lua#L514
+	--- getFlags - client - libs_cl/bass.lua#L515
 	---@return string undefined The flags of the sound (`3d`, `mono`, `noplay`, `noblock`).
 	function _G.Bass:getFlags() end
 	--- setTime - client - libs_cl/bass.lua#L363
@@ -8449,39 +8449,39 @@ _G.Bass = {}
 	--- getLength - client - libs_cl/bass.lua#L357
 	---@return number undefined Sound length in seconds.
 	function _G.Bass:getLength() end
-	--- getAverageBitRate - client - libs_cl/bass.lua#L442
+	--- getAverageBitRate - client - libs_cl/bass.lua#L443
 	---@return number undefined The average bit rate of the sound.
 	function _G.Bass:getAverageBitRate() end
-	--- isStopped - client - libs_cl/bass.lua#L550
+	--- isStopped - client - libs_cl/bass.lua#L551
 	---@return boolean undefined True if the sound is stopped.
 	function _G.Bass:isStopped() end
-	--- getTagsMeta - client - libs_cl/bass.lua#L479
+	--- getTagsMeta - client - libs_cl/bass.lua#L480
 	---@return string undefined The meta information, or nil if no information is available.
 	function _G.Bass:getTagsMeta() end
-	--- getTagsWMA - client - libs_cl/bass.lua#L507
+	--- getTagsWMA - client - libs_cl/bass.lua#L508
 	---@return table undefined A list of available information in no particular order, or nil if no information is available.
 	function _G.Bass:getTagsWMA() end
-	--- get3DEnabled - client - libs_cl/bass.lua#L538
+	--- get3DEnabled - client - libs_cl/bass.lua#L539
 	---@return boolean undefined Whether the sound channel is currently in 3D mode.
 	function _G.Bass:get3DEnabled() end
 	--- getVolume - client - libs_cl/bass.lua#L275
 	---@return number undefined Volume multiplier (1 is normal), between 0x and 10x.
 	function _G.Bass:getVolume() end
-	--- isValid - client - libs_cl/bass.lua#L406
+	--- isValid - client - libs_cl/bass.lua#L407
 	---@return boolean undefined Boolean of whether the bass is valid.
 	function _G.Bass:isValid() end
 	--- stop - client - libs_cl/bass.lua#L245
 	function _G.Bass:stop() end
-	--- getTagsMP4 - client - libs_cl/bass.lua#L486
+	--- getTagsMP4 - client - libs_cl/bass.lua#L487
 	---@return table undefined A list of available information in no particular order, or nil if no information is available.
 	function _G.Bass:getTagsMP4() end
 	--- getFileName - client - libs_cl/bass.lua#L377
 	---@return string undefined The file name. This will not be always what you have put into the Bass:loadURL() as first argument.
 	function _G.Bass:getFileName() end
-	--- getTagsHTTP - client - libs_cl/bass.lua#L463
+	--- getTagsHTTP - client - libs_cl/bass.lua#L464
 	---@return table undefined A list of HTTP headers or nil if no information is available.
 	function _G.Bass:getTagsHTTP() end
-	--- isBlockStreamed - client - libs_cl/bass.lua#L392
+	--- isBlockStreamed - client - libs_cl/bass.lua#L393
 	---@return boolean undefined Is the audio stream block streamed or not.
 	function _G.Bass:isBlockStreamed() end
 	--- setLooping - client - libs_cl/bass.lua#L345
@@ -8490,27 +8490,27 @@ _G.Bass = {}
 	--- getPitch - client - libs_cl/bass.lua#L299
 	---@return number undefined The current pitch of the sound.
 	function _G.Bass:getPitch() end
-	--- set3DCone - client - libs_cl/bass.lua#L575
+	--- set3DCone - client - libs_cl/bass.lua#L576
 	---@param innerAngle number The angle of the inside projection cone in degrees. Range is from 0 (no cone) to 360 (sphere), -1 = leave current.
 	---@param outerAngle number The angle of the outside projection cone in degrees. Range is from 0 (no cone) to 360 (sphere), -1 = leave current.
 	---@param outerVolume number The delta-volume outside the outer projection cone. Range is from 0 (silent) to 1 (same as inside the cone), less than 0 = leave current.
 	function _G.Bass:set3DCone(innerAngle, outerAngle, outerVolume) end
-	--- isPaused - client - libs_cl/bass.lua#L563
+	--- isPaused - client - libs_cl/bass.lua#L564
 	---@return boolean undefined True if the sound is paused.
 	function _G.Bass:isPaused() end
-	--- getSamplingRate - client - libs_cl/bass.lua#L457
+	--- getSamplingRate - client - libs_cl/bass.lua#L458
 	---@return number undefined The sample rate in Hz. This should always be 44100.
 	function _G.Bass:getSamplingRate() end
-	--- isStalled - client - libs_cl/bass.lua#L569
+	--- isStalled - client - libs_cl/bass.lua#L570
 	---@return boolean undefined True if the sound is stalled.
 	function _G.Bass:isStalled() end
-	--- isPlaying - client - libs_cl/bass.lua#L557
+	--- isPlaying - client - libs_cl/bass.lua#L558
 	---@return boolean undefined True if the sound is playing.
 	function _G.Bass:isPlaying() end
-	--- getTagsVendor - client - libs_cl/bass.lua#L500
+	--- getTagsVendor - client - libs_cl/bass.lua#L501
 	---@return string undefined The OGG vendor tag, or nil if no information is available.
 	function _G.Bass:getTagsVendor() end
-	--- is3D - client - libs_cl/bass.lua#L526
+	--- is3D - client - libs_cl/bass.lua#L527
 	---@return boolean undefined True if the sound is 3D.
 	function _G.Bass:is3D() end
 	--- setFade - client - libs_cl/bass.lua#L317
@@ -8520,20 +8520,20 @@ _G.Bass = {}
 	function _G.Bass:setFade(min, max, useSimpleFading) end
 	--- pause - client - libs_cl/bass.lua#L252
 	function _G.Bass:pause() end
-	--- getBufferedTime - client - libs_cl/bass.lua#L448
+	--- getBufferedTime - client - libs_cl/bass.lua#L449
 	---@return number undefined The current buffered time of the stream, in seconds.
 	function _G.Bass:getBufferedTime() end
-	--- getState - client - libs_cl/bass.lua#L544
+	--- getState - client - libs_cl/bass.lua#L545
 	---@return number undefined The state enum of the sound. https://wiki.facepunch.com/gmod/Enums/GMOD_CHANNEL
 	function _G.Bass:getState() end
-	--- getLevels - client - libs_cl/bass.lua#L412
+	--- getLevels - client - libs_cl/bass.lua#L413
 	---@return number undefined The left sound level, a value between 0 and 1.
 	---@return number undefined The right sound level, a value between 0 and 1.
 	function _G.Bass:getLevels() end
-	--- setPan - client - libs_cl/bass.lua#L425
+	--- setPan - client - libs_cl/bass.lua#L426
 	---@param pan number Relative integer volume between the left and right channels. Values must be -1 to 1 for relative left to right.
 	function _G.Bass:setPan(pan) end
-	--- get3DCone - client - libs_cl/bass.lua#L589
+	--- get3DCone - client - libs_cl/bass.lua#L590
 	---@return number undefined The angle of the inside projection cone in degrees.
 	---@return number undefined The angle of the outside projection cone in degrees.
 	---@return number undefined The delta-volume outside the outer projection cone.
@@ -8550,12 +8550,13 @@ _G.Bass = {}
 	function _G.Bass:getTime() end
 	--- getFFT - client - libs_cl/bass.lua#L383
 	---@param n number Number of consecutive audio samples, between 0 and 7. Depending on this parameter you will get 256*2^n samples.
+	---@param outArray table? A optional table for storing the DFT magnitudes.
 	---@return table undefined Table containing DFT magnitudes, each between 0 and 1.
-	function _G.Bass:getFFT(n) end
-	--- is2D - client - libs_cl/bass.lua#L520
+	function _G.Bass:getFFT(n, outArray) end
+	--- is2D - client - libs_cl/bass.lua#L521
 	---@return boolean undefined True if the sound is 2D.
 	function _G.Bass:is2D() end
-	--- getTagsOGG - client - libs_cl/bass.lua#L493
+	--- getTagsOGG - client - libs_cl/bass.lua#L494
 	---@return table undefined A list of available information in no particular order, or nil if no information is available. 
 	function _G.Bass:getTagsOGG() end
 	--- getFadeMultiplier - client - libs_cl/bass.lua#L282

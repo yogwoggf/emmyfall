@@ -8566,34 +8566,22 @@ _G.Bass = {}
 ---@class NavArea
 ---@operator tostring:string
 _G.NavArea = {}
-	--- getCenter - server - libs_sv/navmesh.lua#L397
-	---@return Vector undefined The center vector.
-	function _G.NavArea:getCenter() end
-	--- connectTo - server - libs_sv/navmesh.lua#L781
-	---@param other NavArea The CNavArea this area leads to.
-	function _G.NavArea:connectTo(other) end
-	--- clearSearchLists - server - libs_sv/navmesh.lua#L776
-	function _G.NavArea:clearSearchLists() end
-	--- getSizeX - server - libs_sv/navmesh.lua#L545
-	---@return number undefined Width
-	function _G.NavArea:getSizeX() end
-	--- getAdjacentAreas - server - libs_sv/navmesh.lua#L344
-	---@return table undefined A table of all CNavArea that have a ( one and two way ) connection from this CNavArea.
-	function _G.NavArea:getAdjacentAreas() end
-	--- isConnectedAtSide - server - libs_sv/navmesh.lua#L302
-	---@param other NavArea The other NavArea to check for connection to.
-	---@param navDirType number The direction, in which to look for the connection. See NAV_DIR enums
-	---@return boolean undefined 
-	function _G.NavArea:isConnectedAtSide(other, navDirType) end
-	--- addToOpenList - server - libs_sv/navmesh.lua#L769
+	--- isClosed - server - libs_sv/navmesh.lua#L606
+	---@return boolean undefined Whether this node is in the Closed List.
+	function _G.NavArea:isClosed() end
+	--- getVisibleAreas - server - libs_sv/navmesh.lua#L566
+	---@return table undefined areas A sequential table containing all CNavAreas that are visible from this CNavArea.
+	function _G.NavArea:getVisibleAreas() end
+	--- addHidingSpot - server - libs_sv/navmesh.lua#L760
+	---@param pos Vector The position of the hiding spot on the nav area
+	---@param flags number? Bit flags describing what kind of hiding spot this is (default: 7).
+	function _G.NavArea:addHidingSpot(pos, flags) end
+	--- addToOpenList - server - libs_sv/navmesh.lua#L780
 	function _G.NavArea:addToOpenList() end
-	--- hasAttributes - server - libs_sv/navmesh.lua#L574
-	---@param attributes number Attribute mask to check for, see NAV_MESH enums
-	---@return boolean undefined True if the CNavArea matches the given mask. False otherwise.
-	function _G.NavArea:hasAttributes(attributes) end
-	--- getParentHow - server - libs_sv/navmesh.lua#L515
-	---@return number undefined 
-	function _G.NavArea:getParentHow() end
+	--- setParent - server - libs_sv/navmesh.lua#L725
+	---@param parent NavArea The new parent to set
+	---@param how number How we get from parent to us using NAV_TRAVERSE_TYPE
+	function _G.NavArea:setParent(parent, how) end
 	--- getCorner - server - libs_sv/navmesh.lua#L412
 	---@param cornerId number The target corner to get the position of, takes NAV_CORNER.
 	---@return Vector undefined The vector position of the corner.
@@ -8602,73 +8590,31 @@ _G.NavArea = {}
 	---@param other NavArea The nav area to test against.
 	---@return number undefined 
 	function _G.NavArea:computeGroundHeightChange(other) end
-	--- addToClosedList - server - libs_sv/navmesh.lua#L764
-	function _G.NavArea:addToClosedList() end
-	--- isOpen - server - libs_sv/navmesh.lua#L246
-	---@return boolean undefined Whether this area is in the Open List.
-	function _G.NavArea:isOpen() end
-	--- addHidingSpot - server - libs_sv/navmesh.lua#L749
-	---@param pos Vector The position of the hiding spot on the nav area
-	---@param flags number? Bit flags describing what kind of hiding spot this is (default: 7).
-	function _G.NavArea:addHidingSpot(pos, flags) end
-	--- disconnect - server - libs_sv/navmesh.lua#L742
-	---@param other NavArea The other NavArea to disconnect from.
-	function _G.NavArea:disconnect(other) end
-	--- getClosestPointOnArea - server - libs_sv/navmesh.lua#L404
-	---@param pos Vector The given position, can be outside of the NavArea bounds.
-	---@return Vector undefined The closest point on the NavArea.
-	function _G.NavArea:getClosestPointOnArea(pos) end
-	--- updateOnOpenList - server - libs_sv/navmesh.lua#L737
-	function _G.NavArea:updateOnOpenList() end
-	--- setTotalCost - server - libs_sv/navmesh.lua#L730
-	---@param cost number The total cost of the path to set. (>= 0)
-	function _G.NavArea:setTotalCost(cost) end
-	--- setCorner - server - libs_sv/navmesh.lua#L699
-	---@param corner number The corner to set, uses NAV_CORNER enums
-	---@param pos Vector The new position to set.
-	function _G.NavArea:setCorner(corner, pos) end
-	--- getAttributes - server - libs_sv/navmesh.lua#L390
-	---@return number undefined Attribute mask for this CNavArea, see NAV_MESH for the specific flags.
-	function _G.NavArea:getAttributes() end
-	--- setParent - server - libs_sv/navmesh.lua#L714
-	---@param parent NavArea The new parent to set
-	---@param how number How we get from parent to us using NAV_TRAVERSE_TYPE
-	function _G.NavArea:setParent(parent, how) end
+	--- popOpenList - server - libs_sv/navmesh.lua#L681
+	---@return NavArea undefined The CNavArea from the Open List with the lowest cost to traverse to from the starting node.
+	function _G.NavArea:popOpenList() end
 	--- computeDirection - server - libs_sv/navmesh.lua#L320
 	---@param pos Vector The position to compute direction towards.
 	---@return number undefined The direction the vector is in relation to this NavArea. See NAV_DIR enums
 	function _G.NavArea:computeDirection(pos) end
-	--- getCostSoFar - server - libs_sv/navmesh.lua#L421
-	---@return number undefined The cost so far.
-	function _G.NavArea:getCostSoFar() end
-	--- removeFromClosedList - server - libs_sv/navmesh.lua#L687
-	function _G.NavArea:removeFromClosedList() end
-	--- getHidingSpots - server - libs_sv/navmesh.lua#L428
-	---@param type number? Bit mask of spot types to include, defaults to 1. Multiple types can be combined.
- 0 = None (Not recommended)
- 1 = In Cover/basically a hiding spot, in a corner with good hard cover nearby
- 2 = good sniper spot, had at least one decent sniping corridor
- 4 = perfect sniper spot, can see either very far, or a large area, or both
- 8 = exposed, spot in the open, usually on a ledge or cliff, same as GetExposedSpots
- Values over 255 and below 0 will be clamped.
-	---@return table undefined A table of Vectors
-	function _G.NavArea:getHidingSpots(type) end
-	--- setPlace - server - libs_sv/navmesh.lua#L722
+	--- getRandomPoint - server - libs_sv/navmesh.lua#L538
+	---@return Vector undefined The random point on the nav area.
+	function _G.NavArea:getRandomPoint() end
+	--- connectTo - server - libs_sv/navmesh.lua#L792
+	---@param other NavArea The CNavArea this area leads to.
+	function _G.NavArea:connectTo(other) end
+	--- setPlace - server - libs_sv/navmesh.lua#L733
 	---@param place string? Place to set. Leave as nil to remove place from NavArea
 	---@return boolean undefined True if operation succeeded, false otherwise.
 	function _G.NavArea:setPlace(place) end
-	--- isRoughlySquare - server - libs_sv/navmesh.lua#L646
-	---@return boolean undefined If we're a square or not.
-	function _G.NavArea:isRoughlySquare() end
 	--- getIncomingConnections - server - libs_sv/navmesh.lua#L479
 	---@return table undefined Table of all CNavAreas with one-way connection to this CNavArea.
 	function _G.NavArea:getIncomingConnections() end
 	--- isOpenListEmpty - server - libs_sv/navmesh.lua#L255
 	---@return boolean undefined Whether the Open List is empty or not.
 	function _G.NavArea:isOpenListEmpty() end
-	--- getParent - server - libs_sv/navmesh.lua#L508
-	---@return NavArea undefined The parent NavArea
-	function _G.NavArea:getParent() end
+	--- updateOnOpenList - server - libs_sv/navmesh.lua#L748
+	function _G.NavArea:updateOnOpenList() end
 	--- getIncomingConnectionsAtSide - server - libs_sv/navmesh.lua#L492
 	---@param navDir number The direction, from which to look for CNavAreas, see NAV_DIR enums.
 	---@return table undefined Table of all CNavAreas with one-way connection to this CNavArea from given direction.
@@ -8683,33 +8629,19 @@ _G.NavArea = {}
 	--- isFlat - server - libs_sv/navmesh.lua#L286
 	---@return boolean undefined Whether this NavArea is mostly flat.
 	function _G.NavArea:isFlat() end
-	--- setCostSoFar - server - libs_sv/navmesh.lua#L707
-	---@param cost number The cost so far
-	function _G.NavArea:setCostSoFar(cost) end
-	--- remove - server - libs_sv/navmesh.lua#L679
-	function _G.NavArea:remove() end
-	--- popOpenList - server - libs_sv/navmesh.lua#L670
-	---@return NavArea undefined The CNavArea from the Open List with the lowest cost to traverse to from the starting node.
-	function _G.NavArea:popOpenList() end
-	--- isCompletelyVisible - server - libs_sv/navmesh.lua#L602
+	--- isCompletelyVisible - server - libs_sv/navmesh.lua#L613
 	---@param area NavArea The area to test visibility with.
 	---@return boolean undefined Whether this CNavArea can see the given CNavArea.
 	function _G.NavArea:isCompletelyVisible(area) end
 	--- getExtentInfo - server - libs_sv/navmesh.lua#L460
 	---@return table undefined Struct containing the above keys
 	function _G.NavArea:getExtentInfo() end
-	--- placeOnGround - server - libs_sv/navmesh.lua#L663
-	---@param corner number The corner(s) to drop, uses NAV_CORNER enums
-	function _G.NavArea:placeOnGround(corner) end
-	--- isVisible - server - libs_sv/navmesh.lua#L653
-	---@param pos Vector The position to check.
-	---@return boolean undefined Whether we can be seen or not.
-	---@return Vector undefined If we can be seen, this is returned with either the center or one of the corners of the Nav Area.
-	function _G.NavArea:isVisible(pos) end
-	--- getID - server - libs_sv/navmesh.lua#L472
-	---@return number undefined The unique ID.
-	function _G.NavArea:getID() end
-	--- isBlocked - server - libs_sv/navmesh.lua#L583
+	--- setTotalCost - server - libs_sv/navmesh.lua#L741
+	---@param cost number The total cost of the path to set. (>= 0)
+	function _G.NavArea:setTotalCost(cost) end
+	--- addToClosedList - server - libs_sv/navmesh.lua#L775
+	function _G.NavArea:addToClosedList() end
+	--- isBlocked - server - libs_sv/navmesh.lua#L594
 	---@param teamID number? The team ID to test, -2 = any team. Only 2 actual teams are available, 0 and 1. (Default -2)
 	---@param ignoreNavBlockers boolean? Whether to ignore func_nav_blocker entities. (Default false)
 	---@return boolean undefined Whether the area is blocked or not
@@ -8717,41 +8649,19 @@ _G.NavArea = {}
 	--- isUnderwater - server - libs_sv/navmesh.lua#L271
 	---@return boolean undefined Whether we're underwater or not.
 	function _G.NavArea:isUnderwater() end
-	--- isOverlappingArea - server - libs_sv/navmesh.lua#L621
-	---@param area NavArea The area to test.
-	---@return boolean undefined True if the given CNavArea overlaps this CNavArea at any point.
-	function _G.NavArea:isOverlappingArea(area) end
-	--- getExposedSpots - server - libs_sv/navmesh.lua#L448
-	---@return table undefined A table of Vectors
-	function _G.NavArea:getExposedSpots() end
-	--- isPotentiallyVisible - server - libs_sv/navmesh.lua#L638
+	--- removeFromClosedList - server - libs_sv/navmesh.lua#L698
+	function _G.NavArea:removeFromClosedList() end
+	--- isPotentiallyVisible - server - libs_sv/navmesh.lua#L649
 	---@param area NavArea The area to test.
 	---@return boolean undefined Whether the given area is visible from this area
 	function _G.NavArea:isPotentiallyVisible(area) end
-	--- setAttributes - server - libs_sv/navmesh.lua#L692
+	--- setAttributes - server - libs_sv/navmesh.lua#L703
 	---@param attributes number The attribute bitflag. See NAV_MESH enums
 	function _G.NavArea:setAttributes(attributes) end
-	--- getRandomAdjacentAreaAtSide - server - libs_sv/navmesh.lua#L529
-	---@param navDir number The direction, from which to look for CNavAreas, see NAV_DIR enums.
-	---@return NavArea undefined The random CNavArea that has an outgoing ( one or two way ) connection from this CNavArea in given direction, if any.
-	function _G.NavArea:getRandomAdjacentAreaAtSide(navDir) end
-	--- isPartiallyVisible - server - libs_sv/navmesh.lua#L629
-	---@param pos Vector The position to test.
-	---@param ignoreEnt Entity? If set, the given entity will be ignored when doing LOS tests (Default NULL)
-	---@return boolean undefined Whether the given position is visible from this area
-	function _G.NavArea:isPartiallyVisible(pos, ignoreEnt) end
-	--- contains - server - libs_sv/navmesh.lua#L278
-	---@param v Vector The position to check
-	---@return boolean undefined If the vector is inside the area
-	function _G.NavArea:contains(v) end
-	--- getZ - server - libs_sv/navmesh.lua#L566
+	--- getZ - server - libs_sv/navmesh.lua#L577
 	---@param pos Vector The position to get the elevation from, the z value from this position is ignored and only the X and Y values are used to this task.
 	---@return number undefined Elevation
 	function _G.NavArea:getZ(pos) end
-	--- isCoplanar - server - libs_sv/navmesh.lua#L312
-	---@param other NavArea The other NavArea to check against
-	---@return boolean undefined Whether we're coplanar or not.
-	function _G.NavArea:isCoplanar(other) end
 	--- getAdjacentCount - server - libs_sv/navmesh.lua#L372
 	---@return number undefined The amount of CNavAreas that have a connection ( one and two way ) from this CNavArea.
 	function _G.NavArea:getAdjacentCount() end
@@ -8759,34 +8669,127 @@ _G.NavArea = {}
 	---@param other NavArea The nav area to test against.
 	---@return number undefined The height change
 	function _G.NavArea:computeAdjacentConnectionHeightChange(other) end
-	--- isOverlapping - server - libs_sv/navmesh.lua#L610
-	---@param pos Vector The position to test.
-	---@param tolerance number? The tolerance of the overlapping, set to 0 for no tolerance. (Default 0)
-	---@return number undefined Whether the given position overlaps the NavArea or not.
-	function _G.NavArea:isOverlapping(pos, tolerance) end
-	--- isClosed - server - libs_sv/navmesh.lua#L595
-	---@return boolean undefined Whether this node is in the Closed List.
-	function _G.NavArea:isClosed() end
-	--- getAdjacentAreasAtSide - server - libs_sv/navmesh.lua#L357
-	---@param navDir number The direction, in which to look for CNavAreas, see NAV_DIR enums
-	---@return table undefined A table of all CNavArea that have a ( one and two way ) connection from this CNavArea in given direction.
-	function _G.NavArea:getAdjacentAreasAtSide(navDir) end
-	--- getAdjacentCountAtSide - server - libs_sv/navmesh.lua#L380
-	---@param navDir number The direction, in which to look for CNavAreas, see NAV_DIR enums.
-	---@return number undefined The amount of CNavAreas that have a connection ( one or two way ) from this CNavArea in given direction.
-	function _G.NavArea:getAdjacentCountAtSide(navDir) end
-	--- getTotalCost - server - libs_sv/navmesh.lua#L559
-	---@return number undefined The total cost
-	function _G.NavArea:getTotalCost() end
 	--- getSizeY - server - libs_sv/navmesh.lua#L552
 	---@return number undefined Height
 	function _G.NavArea:getSizeY() end
 	--- getPlace - server - libs_sv/navmesh.lua#L522
 	---@return string undefined The place of the nav area, or no value if it doesn't have a place set.
 	function _G.NavArea:getPlace() end
-	--- getRandomPoint - server - libs_sv/navmesh.lua#L538
-	---@return Vector undefined The random point on the nav area.
-	function _G.NavArea:getRandomPoint() end
+	--- getCenter - server - libs_sv/navmesh.lua#L397
+	---@return Vector undefined The center vector.
+	function _G.NavArea:getCenter() end
+	--- getSizeX - server - libs_sv/navmesh.lua#L545
+	---@return number undefined Width
+	function _G.NavArea:getSizeX() end
+	--- getAdjacentAreas - server - libs_sv/navmesh.lua#L344
+	---@return table undefined A table of all CNavArea that have a ( one and two way ) connection from this CNavArea.
+	function _G.NavArea:getAdjacentAreas() end
+	--- isConnectedAtSide - server - libs_sv/navmesh.lua#L302
+	---@param other NavArea The other NavArea to check for connection to.
+	---@param navDirType number The direction, in which to look for the connection. See NAV_DIR enums
+	---@return boolean undefined 
+	function _G.NavArea:isConnectedAtSide(other, navDirType) end
+	--- hasAttributes - server - libs_sv/navmesh.lua#L585
+	---@param attributes number Attribute mask to check for, see NAV_MESH enums
+	---@return boolean undefined True if the CNavArea matches the given mask. False otherwise.
+	function _G.NavArea:hasAttributes(attributes) end
+	--- getParentHow - server - libs_sv/navmesh.lua#L515
+	---@return number undefined 
+	function _G.NavArea:getParentHow() end
+	--- isOpen - server - libs_sv/navmesh.lua#L246
+	---@return boolean undefined Whether this area is in the Open List.
+	function _G.NavArea:isOpen() end
+	--- getClosestPointOnArea - server - libs_sv/navmesh.lua#L404
+	---@param pos Vector The given position, can be outside of the NavArea bounds.
+	---@return Vector undefined The closest point on the NavArea.
+	function _G.NavArea:getClosestPointOnArea(pos) end
+	--- getAttributes - server - libs_sv/navmesh.lua#L390
+	---@return number undefined Attribute mask for this CNavArea, see NAV_MESH for the specific flags.
+	function _G.NavArea:getAttributes() end
+	--- getCostSoFar - server - libs_sv/navmesh.lua#L421
+	---@return number undefined The cost so far.
+	function _G.NavArea:getCostSoFar() end
+	--- getHidingSpots - server - libs_sv/navmesh.lua#L428
+	---@param type number? Bit mask of spot types to include, defaults to 1. Multiple types can be combined.
+ 0 = None (Not recommended)
+ 1 = In Cover/basically a hiding spot, in a corner with good hard cover nearby
+ 2 = good sniper spot, had at least one decent sniping corridor
+ 4 = perfect sniper spot, can see either very far, or a large area, or both
+ 8 = exposed, spot in the open, usually on a ledge or cliff, same as GetExposedSpots
+ Values over 255 and below 0 will be clamped.
+	---@return table undefined A table of Vectors
+	function _G.NavArea:getHidingSpots(type) end
+	--- getTotalCost - server - libs_sv/navmesh.lua#L559
+	---@return number undefined The total cost
+	function _G.NavArea:getTotalCost() end
+	--- getParent - server - libs_sv/navmesh.lua#L508
+	---@return NavArea undefined The parent NavArea
+	function _G.NavArea:getParent() end
+	--- placeOnGround - server - libs_sv/navmesh.lua#L674
+	---@param corner number The corner(s) to drop, uses NAV_CORNER enums
+	function _G.NavArea:placeOnGround(corner) end
+	--- setCostSoFar - server - libs_sv/navmesh.lua#L718
+	---@param cost number The cost so far
+	function _G.NavArea:setCostSoFar(cost) end
+	--- setCorner - server - libs_sv/navmesh.lua#L710
+	---@param corner number The corner to set, uses NAV_CORNER enums
+	---@param pos Vector The new position to set.
+	function _G.NavArea:setCorner(corner, pos) end
+	--- clearSearchLists - server - libs_sv/navmesh.lua#L787
+	function _G.NavArea:clearSearchLists() end
+	--- getID - server - libs_sv/navmesh.lua#L472
+	---@return number undefined The unique ID.
+	function _G.NavArea:getID() end
+	--- isPartiallyVisible - server - libs_sv/navmesh.lua#L640
+	---@param pos Vector The position to test.
+	---@param ignoreEnt Entity? If set, the given entity will be ignored when doing LOS tests (Default NULL)
+	---@return boolean undefined Whether the given position is visible from this area
+	function _G.NavArea:isPartiallyVisible(pos, ignoreEnt) end
+	--- isOverlappingArea - server - libs_sv/navmesh.lua#L632
+	---@param area NavArea The area to test.
+	---@return boolean undefined True if the given CNavArea overlaps this CNavArea at any point.
+	function _G.NavArea:isOverlappingArea(area) end
+	--- disconnect - server - libs_sv/navmesh.lua#L753
+	---@param other NavArea The other NavArea to disconnect from.
+	function _G.NavArea:disconnect(other) end
+	--- getRandomAdjacentAreaAtSide - server - libs_sv/navmesh.lua#L529
+	---@param navDir number The direction, from which to look for CNavAreas, see NAV_DIR enums.
+	---@return NavArea undefined The random CNavArea that has an outgoing ( one or two way ) connection from this CNavArea in given direction, if any.
+	function _G.NavArea:getRandomAdjacentAreaAtSide(navDir) end
+	--- contains - server - libs_sv/navmesh.lua#L278
+	---@param v Vector The position to check
+	---@return boolean undefined If the vector is inside the area
+	function _G.NavArea:contains(v) end
+	--- isCoplanar - server - libs_sv/navmesh.lua#L312
+	---@param other NavArea The other NavArea to check against
+	---@return boolean undefined Whether we're coplanar or not.
+	function _G.NavArea:isCoplanar(other) end
+	--- isOverlapping - server - libs_sv/navmesh.lua#L621
+	---@param pos Vector The position to test.
+	---@param tolerance number? The tolerance of the overlapping, set to 0 for no tolerance. (Default 0)
+	---@return number undefined Whether the given position overlaps the NavArea or not.
+	function _G.NavArea:isOverlapping(pos, tolerance) end
+	--- getAdjacentAreasAtSide - server - libs_sv/navmesh.lua#L357
+	---@param navDir number The direction, in which to look for CNavAreas, see NAV_DIR enums
+	---@return table undefined A table of all CNavArea that have a ( one and two way ) connection from this CNavArea in given direction.
+	function _G.NavArea:getAdjacentAreasAtSide(navDir) end
+	--- remove - server - libs_sv/navmesh.lua#L690
+	function _G.NavArea:remove() end
+	--- getAdjacentCountAtSide - server - libs_sv/navmesh.lua#L380
+	---@param navDir number The direction, in which to look for CNavAreas, see NAV_DIR enums.
+	---@return number undefined The amount of CNavAreas that have a connection ( one or two way ) from this CNavArea in given direction.
+	function _G.NavArea:getAdjacentCountAtSide(navDir) end
+	--- getExposedSpots - server - libs_sv/navmesh.lua#L448
+	---@return table undefined A table of Vectors
+	function _G.NavArea:getExposedSpots() end
+	--- isVisible - server - libs_sv/navmesh.lua#L664
+	---@param pos Vector The position to check.
+	---@return boolean undefined Whether we can be seen or not.
+	---@return Vector undefined If we can be seen, this is returned with either the center or one of the corners of the Nav Area.
+	function _G.NavArea:isVisible(pos) end
+	--- isRoughlySquare - server - libs_sv/navmesh.lua#L657
+	---@return boolean undefined If we're a square or not.
+	function _G.NavArea:isRoughlySquare() end
 ---  Vector2 type for wire xv2
 ---@class Vector2
 _G.Vector2 = {}

@@ -10209,298 +10209,10 @@ _G.Constraint = {}
 ---  Player type
 ---@class Player
 _G.Player = {}
-	--- shouldDrawLocalPlayer - client - libs_sh/players.lua#L838
+	--- shouldDrawLocalPlayer - client - libs_sh/players.lua#L852
 	---@return boolean undefined True if the player's playermodel is visible
 	function _G.Player:shouldDrawLocalPlayer() end
-	--- getVehicle - shared - libs_sh/players.lua#L281
-	---@return Vehicle undefined Vehicle if player in vehicle or nil
-	function _G.Player:getVehicle() end
-	--- exitVehicle - server - libs_sv/players.lua#L513
-	function _G.Player:exitVehicle() end
-	--- setWalkSpeed - server - libs_sv/players.lua#L430
-	---@param val number New Walk speed.
-	function _G.Player:setWalkSpeed(val) end
-	--- extinguish - server - libs_sv/players.lua#L577
-	function _G.Player:extinguish() end
-	--- isNoclipped - shared - libs_sh/players.lua#L218
-	---@return boolean undefined True if the player is noclipped
-	function _G.Player:isNoclipped() end
-	--- ignite - server - libs_sv/players.lua#L559
-	---@param length number How long the fire lasts
-	---@param radius number? (optional) How large the fire hitbox is (entity obb is the max)
-	function _G.Player:ignite(length, radius) end
-	--- keyDown - shared - libs_sh/players.lua#L481
-	---@param key number Key to check. IN_KEY table values
-	---@return boolean undefined Whether their key is down
-	function _G.Player:keyDown(key) end
-	--- isMuted - client - libs_sh/players.lua#L546
-	---@return boolean undefined True if the player was muted
-	function _G.Player:isMuted() end
-	--- isCrouching - shared - libs_sh/players.lua#L197
-	---@return boolean undefined True if player crouching
-	function _G.Player:isCrouching() end
-	--- isPlayingAnimation - client - libs_sh/players.lua#L808
-	---@return boolean undefined If an animation is playing
-	function _G.Player:isPlayingAnimation() end
-	--- setAnimationRange - client - libs_sh/players.lua#L789
-	---@param min number Min. Ranging from 0-1
-	---@param max number Max. Ranging from 0-1
-	function _G.Player:setAnimationRange(min, max) end
-	--- stripWeapon - server - libs_sv/players.lua#L230
-	---@param weapon string The weapon class name of the weapon to strip
-	function _G.Player:stripWeapon(weapon) end
-	--- setGravity - server - libs_sv/players.lua#L545
-	---@param multiplier number By how much to multiply the gravity. 1 is normal gravity, 0.5 is half-gravity, etc.
-	function _G.Player:setGravity(multiplier) end
-	--- getWalkSpeed - shared - libs_sh/players.lua#L169
-	---@return number undefined Walk Speed value
-	function _G.Player:getWalkSpeed() end
-	--- getHullDuck - shared - libs_sh/players.lua#L528
-	---@return Vector undefined The hull mins, the lowest corner of the Player's duck bounding box
-	---@return Vector undefined The hull maxs, the highest corner of the Player's duck bounding box
-	function _G.Player:getHullDuck() end
-	--- addVelocity - server - libs_sv/players.lua#L534
-	---@param vel Vector Add velocity
-	function _G.Player:addVelocity(vel) end
-	--- setPos - server - libs_sv/players.lua#L520
-	---@param vec Vector New position
-	---@param revive boolean? Revive the player if they are dead
-	function _G.Player:setPos(vec, revive) end
-	--- getWeaponColor - shared - libs_sh/players.lua#L425
-	---@return Vector undefined The color
-	function _G.Player:getWeaponColor() end
-	--- getAnimationTime - client - libs_sh/players.lua#L827
-	---@return number undefined Time in seconds
-	function _G.Player:getAnimationTime() end
-	--- getViewPunchAngles - shared - libs_sh/players.lua#L403
-	---@return Angle undefined The angle of the view offset
-	function _G.Player:getViewPunchAngles() end
-	--- isHUDActive - server - libs_sv/players.lua#L171
-	---@return boolean undefined If a HUD component is connected and active for the player
-	function _G.Player:isHUDActive() end
-	--- setMaxArmor - server - libs_sv/players.lua#L336
-	---@param val number New max armor value.
-	function _G.Player:setMaxArmor(val) end
-	--- isWalking - shared - libs_sh/players.lua#L467
-	---@return boolean undefined Whether they are walking
-	function _G.Player:isWalking() end
-	--- isSuperAdmin - shared - libs_sh/players.lua#L309
-	---@return boolean undefined True if player is super admin
-	function _G.Player:isSuperAdmin() end
-	--- setPVSPoint - server - libs_sv/players.lua#L494
-	---@param ID number ID to set position of, clamped between 1 and the PVS Points limit.
-	---@param position Vector? position to set the override point to, nil to delete this point if it exists.
-	function _G.Player:setPVSPoint(ID, position) end
-	--- getSteamID64 - shared - libs_sh/players.lua#L345
-	---@param owner boolean? Return the actual game owner account id
-	---@return string undefined SteamID64 aka Community ID
-	function _G.Player:getSteamID64(owner) end
-	--- enterVehicle - server - libs_sv/players.lua#L485
-	---@param vehicle Vehicle 
-	function _G.Player:enterVehicle(vehicle) end
-	--- isPlayingTaunt - shared - libs_sh/players.lua#L513
-	---@return boolean undefined Is the player taunting
-	function _G.Player:isPlayingTaunt() end
-	--- getStepSize - shared - libs_sh/players.lua#L190
-	---@return number undefined Step Size Value
-	function _G.Player:getStepSize() end
-	--- voiceVolume - client - libs_sh/players.lua#L560
-	---@return number undefined Returns the players voice volume, how loud the player's voice communication currently is, as a normal number.
-	function _G.Player:voiceVolume() end
-	--- kill - server - libs_sv/players.lua#L475
-	function _G.Player:kill() end
-	--- setHealth - server - libs_sv/players.lua#L345
-	---@param val number New health value.
-	function _G.Player:setHealth(val) end
-	--- giveWeapon - server - libs_sv/players.lua#L193
-	---@param weapon string The class name of the weapon to give
-	---@param noAmmo boolean? Prevent giving ammo on weapon spawn?, Defaults to false.
-	---@return Weapon undefined The weapon
-	function _G.Player:giveWeapon(weapon, noAmmo) end
-	--- setAnimationRate - client - libs_sh/players.lua#L729
-	---@param rate number The playback rate of the animation. Float
-	function _G.Player:setAnimationRate(rate) end
-	--- isSpeaking - client - libs_sh/players.lua#L553
-	---@return boolean undefined Whether they are speaking and able to be heard by LocalPlayer
-	function _G.Player:isSpeaking() end
-	--- setStepSize - server - libs_sv/players.lua#L448
-	---@param val number New Step Size.
-	function _G.Player:setStepSize(val) end
-	--- setJumpPower - server - libs_sv/players.lua#L439
-	---@param val number New Jump Power.
-	function _G.Player:setJumpPower(val) end
-	--- getHull - shared - libs_sh/players.lua#L519
-	---@return Vector undefined The hull mins, the lowest corner of the Player's bounding box
-	---@return Vector undefined The hull maxs, the highest corner of the Player's bounding box
-	function _G.Player:getHull() end
-	--- getEyeTrace - shared - libs_sh/players.lua#L381
-	---@return table undefined Trace data https://wiki.facepunch.com/gmod/Structures/TraceResult
-	function _G.Player:getEyeTrace() end
-	--- setAnimationActivity - client - libs_sh/players.lua#L680
-	---@param act number|string|nil Activity, nil to use the current animation sequence
-	function _G.Player:setAnimationActivity(act) end
-	--- setMaxHealth - server - libs_sv/players.lua#L356
-	---@param val number New max health value.
-	function _G.Player:setMaxHealth(val) end
-	--- setAnimationProgress - client - libs_sh/players.lua#L699
-	---@param progress number The progress of the animation. Ranging from 0-1
-	function _G.Player:setAnimationProgress(progress) end
-	--- getMaxArmor - shared - libs_sh/players.lua#L113
-	---@return number undefined Armor limit
-	function _G.Player:getMaxArmor() end
-	--- getViewModel - shared - libs_sh/players.lua#L395
-	---@return Entity undefined Player's view model
-	function _G.Player:getViewModel() end
-	--- getSlowWalkSpeed - shared - libs_sh/players.lua#L162
-	---@return number undefined Slow Walk Speed value
-	function _G.Player:getSlowWalkSpeed() end
-	--- setEyeAngles - server - libs_sv/players.lua#L274
-	---@param ang Angle New angles
-	function _G.Player:setEyeAngles(ang) end
-	--- setMaxSpeed - server - libs_sv/players.lua#L403
-	---@param val number New Max speed.
-	function _G.Player:setMaxSpeed(val) end
-	--- isTimingOut - server - libs_sv/players.lua#L300
-	---@return boolean undefined isTimingOut
-	function _G.Player:isTimingOut() end
-	--- setLadderClimbSpeed - server - libs_sv/players.lua#L394
-	---@param val number New Ladder Climb speed.
-	function _G.Player:setLadderClimbSpeed(val) end
-	--- setUnDuckSpeed - server - libs_sv/players.lua#L385
-	---@param val number New UnDuck speed, This is a multiplier from 0 to 1.
-	function _G.Player:setUnDuckSpeed(val) end
-	--- getMaxSpeed - shared - libs_sh/players.lua#L148
-	---@return number undefined Max Speed value
-	function _G.Player:getMaxSpeed() end
-	--- getShootPos - shared - libs_sh/players.lua#L267
-	---@return Vector undefined Shoot position
-	function _G.Player:getShootPos() end
-	--- isSprinting - shared - libs_sh/players.lua#L460
-	---@return boolean undefined Whether they are sprinting
-	function _G.Player:isSprinting() end
-	--- setWeaponColor - server - libs_sv/players.lua#L466
-	---@param col Vector The new color with values 0-1 in each vector component
-	function _G.Player:setWeaponColor(col) end
-	--- resetAnimation - client - libs_sh/players.lua#L671
-	function _G.Player:resetAnimation() end
-	--- getPing - shared - libs_sh/players.lua#L331
-	---@return number undefined The player's ping
-	function _G.Player:getPing() end
-	--- clearPVSPoints - server - libs_sv/players.lua#L508
-	function _G.Player:clearPVSPoints() end
-	--- resetGesture - client - libs_sh/players.lua#L597
-	---@param slot number? Optional int (Default GESTURE_SLOT.CUSTOM), the gesture slot to use. GESTURE_SLOT table values
-	function _G.Player:resetGesture(slot) end
-	--- say - server - libs_sv/players.lua#L312
-	---@param text string The text to force the player to say
-	---@param teamOnly boolean? Team chat only?, Defaults to false.
-	function _G.Player:say(text, teamOnly) end
-	--- stripWeapons - server - libs_sv/players.lua#L239
-	function _G.Player:stripWeapons() end
-	--- isConnected - server - libs_sv/players.lua#L306
-	---@return boolean undefined True if player is connected
-	function _G.Player:isConnected() end
-	--- getJumpPower - shared - libs_sh/players.lua#L176
-	---@return number undefined Jump Power value
-	function _G.Player:getJumpPower() end
-	--- dropWeapon - server - libs_sv/players.lua#L211
-	---@param weapon Weapon|string The weapon instance or class name of the weapon to drop
-	---@param target Vector? If set, launches the weapon at the given position
-	---@param velocity Vector? If set and target is unset, launches the weapon with the given velocity
-	function _G.Player:dropWeapon(weapon, target, velocity) end
-	--- setRunSpeed - server - libs_sv/players.lua#L412
-	---@param val number New Run speed.
-	function _G.Player:setRunSpeed(val) end
-	--- isFlashlightOn - shared - libs_sh/players.lua#L211
-	---@return boolean undefined True if player has flashlight on
-	function _G.Player:isFlashlightOn() end
-	--- getTimeoutSeconds - server - libs_sv/players.lua#L294
-	---@return number undefined Timeout seconds
-	function _G.Player:getTimeoutSeconds() end
-	--- getTimeConnected - server - libs_sv/players.lua#L288
-	---@return number undefined Time connected
-	function _G.Player:getTimeConnected() end
-	--- isTyping - shared - libs_sh/players.lua#L453
-	---@return boolean undefined Whether they are typing in the chat
-	function _G.Player:isTyping() end
-	--- setAmmo - server - libs_sv/players.lua#L246
-	---@param amount number The ammo value
-	---@param ammoType number|string Ammo type id or name
-	function _G.Player:setAmmo(amount, ammoType) end
-	--- getPacketLoss - server - libs_sv/players.lua#L282
-	---@return number undefined Packets lost
-	function _G.Player:getPacketLoss() end
-	--- getFrags - shared - libs_sh/players.lua#L225
-	---@return number undefined Amount of kills
-	function _G.Player:getFrags() end
-	--- setSlowWalkSpeed - server - libs_sv/players.lua#L421
-	---@param val number New Slow Walk speed.
-	function _G.Player:setSlowWalkSpeed(val) end
-	--- setDuckSpeed - server - libs_sv/players.lua#L376
-	---@param val number New Duck speed, This is a multiplier from 0 to 1.
-	function _G.Player:setDuckSpeed(val) end
-	--- stripAmmo - server - libs_sv/players.lua#L261
-	function _G.Player:stripAmmo() end
-	--- getWeapons - shared - libs_sh/players.lua#L409
-	---@return table undefined Table of weapons
-	function _G.Player:getWeapons() end
-	--- getAmmoCount - shared - libs_sh/players.lua#L443
-	---@param id string|number The string ammo name or number id of the ammo
-	---@return number undefined The amount of ammo player has in reserve.
-	function _G.Player:getAmmoCount(id) end
-	--- getWeapon - shared - libs_sh/players.lua#L416
-	---@param wep string Weapon class name
-	---@return Weapon undefined Weapon
-	function _G.Player:getWeapon(wep) end
-	--- setFriction - server - libs_sv/players.lua#L457
-	---@param val number New Friction.
-	function _G.Player:setFriction(val) end
-	--- hasGodMode - server - libs_sv/players.lua#L187
-	---@return boolean undefined True if the player has godmode
-	function _G.Player:hasGodMode() end
-	--- getUserGroup - shared - libs_sh/players.lua#L324
-	---@return string undefined Usergroup, "user" if player has no group
-	function _G.Player:getUserGroup() end
-	--- isAdmin - shared - libs_sh/players.lua#L288
-	---@return boolean undefined True if player is admin
-	function _G.Player:isAdmin() end
-	--- getName - shared - libs_sh/players.lua#L253
-	---@return string undefined Name
-	function _G.Player:getName() end
-	--- setViewEntity - server - libs_sv/players.lua#L177
-	---@param ent Entity? Entity to set the player's view entity to, or nothing to reset it
-	function _G.Player:setViewEntity(ent) end
-	--- setModelScale - server - libs_sv/players.lua#L162
-	---@param scale number The scale to apply, will be truncated to the first two decimal places (min 0.01, max 100)
-	function _G.Player:setModelScale(scale) end
-	--- getAnimationProgress - client - libs_sh/players.lua#L816
-	---@return number undefined Progress ranging 0-1
-	function _G.Player:getAnimationProgress() end
-	--- getTeam - shared - libs_sh/players.lua#L360
-	---@return number undefined Team Index, from TEAM enums or custom teams
-	function _G.Player:getTeam() end
-	--- setAnimationBounce - client - libs_sh/players.lua#L759
-	---@param bounce boolean Should the animation bounce instead of loop?
-	function _G.Player:setAnimationBounce(bounce) end
-	--- getUnDuckSpeed - shared - libs_sh/players.lua#L134
-	---@return number undefined UnDuck Speed value
-	function _G.Player:getUnDuckSpeed() end
-	--- getDeathRagdoll - shared - libs_sh/players.lua#L475
-	---@return Entity? undefined The entity or nil if it doesn't exist
-	function _G.Player:getDeathRagdoll() end
-	--- setAnimationAutoAdvance - client - libs_sh/players.lua#L744
-	---@param auto_advance boolean Should the animation handle advancing itself?
-	function _G.Player:setAnimationAutoAdvance(auto_advance) end
-	--- setAnimationTime - client - libs_sh/players.lua#L714
-	---@param time number The time of the animation in seconds. Float
-	function _G.Player:setAnimationTime(time) end
-	--- getRunSpeed - shared - libs_sh/players.lua#L155
-	---@return number undefined Run Speed value
-	function _G.Player:getRunSpeed() end
-	--- getViewEntity - shared - libs_sh/players.lua#L388
-	---@return Entity undefined Player's current view entity
-	function _G.Player:getViewEntity() end
-	--- setAnimation - client - libs_sh/players.lua#L623
+	--- setAnimation - client - libs_sh/players.lua#L637
 	---@param seq number|string Sequence number or string name
 	---@param progress number? Optional float (Default 0), the progress of the animation. Ranging from 0-1
 	---@param rate number? Optional float (Default 1), the playback rate of the animation
@@ -10508,101 +10220,402 @@ _G.Player = {}
 	---@param auto_advance boolean? Optional boolean (Default true), should the animation handle advancing itself
 	---@param act number|string|nil Optional number or string name (Default sequence value), the activity the player should use
 	function _G.Player:setAnimation(seq, progress, rate, loop, auto_advance, act) end
-	--- setAnimationLoop - client - libs_sh/players.lua#L774
-	---@param loop boolean Should the animation loop?
-	function _G.Player:setAnimationLoop(loop) end
-	--- setArmor - server - libs_sv/players.lua#L327
+	--- setWalkSpeed - server - libs_sv/players.lua#L456
+	---@param val number New Walk speed.
+	function _G.Player:setWalkSpeed(val) end
+	--- getSuitPower - shared - libs_sh/players.lua#L120
+	---@return number undefined HEV Suit power
+	function _G.Player:getSuitPower() end
+	--- getTeam - shared - libs_sh/players.lua#L374
+	---@return number undefined Team Index, from TEAM enums or custom teams
+	function _G.Player:getTeam() end
+	--- keyDown - shared - libs_sh/players.lua#L495
+	---@param key number Key to check. IN_KEY table values
+	---@return boolean undefined Whether their key is down
+	function _G.Player:keyDown(key) end
+	--- isMuted - client - libs_sh/players.lua#L560
+	---@return boolean undefined True if the player was muted
+	function _G.Player:isMuted() end
+	--- isCrouching - shared - libs_sh/players.lua#L211
+	---@return boolean undefined True if player crouching
+	function _G.Player:isCrouching() end
+	--- setLadderClimbSpeed - server - libs_sv/players.lua#L420
+	---@param val number New Ladder Climb speed.
+	function _G.Player:setLadderClimbSpeed(val) end
+	--- setAnimationRange - client - libs_sh/players.lua#L803
+	---@param min number Min. Ranging from 0-1
+	---@param max number Max. Ranging from 0-1
+	function _G.Player:setAnimationRange(min, max) end
+	--- stripWeapon - server - libs_sv/players.lua#L233
+	---@param weapon string The weapon class name of the weapon to strip
+	function _G.Player:stripWeapon(weapon) end
+	--- getWalkSpeed - shared - libs_sh/players.lua#L183
+	---@return number undefined Walk Speed value
+	function _G.Player:getWalkSpeed() end
+	--- getHullDuck - shared - libs_sh/players.lua#L542
+	---@return Vector undefined The hull mins, the lowest corner of the Player's duck bounding box
+	---@return Vector undefined The hull maxs, the highest corner of the Player's duck bounding box
+	function _G.Player:getHullDuck() end
+	--- getAnimationTime - client - libs_sh/players.lua#L841
+	---@return number undefined Time in seconds
+	function _G.Player:getAnimationTime() end
+	--- getViewPunchAngles - shared - libs_sh/players.lua#L417
+	---@return Angle undefined The angle of the view offset
+	function _G.Player:getViewPunchAngles() end
+	--- isHUDActive - server - libs_sv/players.lua#L174
+	---@return boolean undefined If a HUD component is connected and active for the player
+	function _G.Player:isHUDActive() end
+	--- isWalking - shared - libs_sh/players.lua#L481
+	---@return boolean undefined Whether they are walking
+	function _G.Player:isWalking() end
+	--- isSuperAdmin - shared - libs_sh/players.lua#L323
+	---@return boolean undefined True if player is super admin
+	function _G.Player:isSuperAdmin() end
+	--- getSteamID64 - shared - libs_sh/players.lua#L359
+	---@param owner boolean? Return the actual game owner account id
+	---@return string undefined SteamID64 aka Community ID
+	function _G.Player:getSteamID64(owner) end
+	--- getStepSize - shared - libs_sh/players.lua#L204
+	---@return number undefined Step Size Value
+	function _G.Player:getStepSize() end
+	--- getLadderClimbSpeed - shared - libs_sh/players.lua#L155
+	---@return number undefined Ladder Climb Speed value
+	function _G.Player:getLadderClimbSpeed() end
+	--- setAnimationRate - client - libs_sh/players.lua#L743
+	---@param rate number The playback rate of the animation. Float
+	function _G.Player:setAnimationRate(rate) end
+	--- extinguish - server - libs_sv/players.lua#L603
+	function _G.Player:extinguish() end
+	--- addVelocity - server - libs_sv/players.lua#L560
+	---@param vel Vector Add velocity
+	function _G.Player:addVelocity(vel) end
+	--- getMaxArmor - shared - libs_sh/players.lua#L113
+	---@return number undefined Armor limit
+	function _G.Player:getMaxArmor() end
+	--- getViewModel - shared - libs_sh/players.lua#L409
+	---@return Entity undefined Player's view model
+	function _G.Player:getViewModel() end
+	--- getCrouchedWalkSpeed - shared - libs_sh/players.lua#L134
+	---@return number undefined Crouch Walk Speed value
+	function _G.Player:getCrouchedWalkSpeed() end
+	--- getMaxSpeed - shared - libs_sh/players.lua#L162
+	---@return number undefined Max Speed value
+	function _G.Player:getMaxSpeed() end
+	--- enterVehicle - server - libs_sv/players.lua#L511
+	---@param vehicle Vehicle 
+	function _G.Player:enterVehicle(vehicle) end
+	--- getPing - shared - libs_sh/players.lua#L345
+	---@return number undefined The player's ping
+	function _G.Player:getPing() end
+	--- clearPVSPoints - server - libs_sv/players.lua#L534
+	function _G.Player:clearPVSPoints() end
+	--- stripWeapons - server - libs_sv/players.lua#L242
+	function _G.Player:stripWeapons() end
+	--- dropWeapon - server - libs_sv/players.lua#L214
+	---@param weapon Weapon|string The weapon instance or class name of the weapon to drop
+	---@param target Vector? If set, launches the weapon at the given position
+	---@param velocity Vector? If set and target is unset, launches the weapon with the given velocity
+	function _G.Player:dropWeapon(weapon, target, velocity) end
+	--- setRunSpeed - server - libs_sv/players.lua#L438
+	---@param val number New Run speed.
+	function _G.Player:setRunSpeed(val) end
+	--- isFlashlightOn - shared - libs_sh/players.lua#L225
+	---@return boolean undefined True if player has flashlight on
+	function _G.Player:isFlashlightOn() end
+	--- setAnimationAutoAdvance - client - libs_sh/players.lua#L758
+	---@param auto_advance boolean Should the animation handle advancing itself?
+	function _G.Player:setAnimationAutoAdvance(auto_advance) end
+	--- setMaxArmor - server - libs_sv/players.lua#L339
+	---@param val number New max armor value.
+	function _G.Player:setMaxArmor(val) end
+	--- setSlowWalkSpeed - server - libs_sv/players.lua#L447
+	---@param val number New Slow Walk speed.
+	function _G.Player:setSlowWalkSpeed(val) end
+	--- keyDownLast - shared - libs_sh/players.lua#L503
+	---@param key number Key to check. See IN_KEY table values.
+	---@return boolean undefined Is their key down.
+	function _G.Player:keyDownLast(key) end
+	--- getAmmoCount - shared - libs_sh/players.lua#L457
+	---@param id string|number The string ammo name or number id of the ammo
+	---@return number undefined The amount of ammo player has in reserve.
+	function _G.Player:getAmmoCount(id) end
+	--- getWeapon - shared - libs_sh/players.lua#L430
+	---@param wep string Weapon class name
+	---@return Weapon undefined Weapon
+	function _G.Player:getWeapon(wep) end
+	--- setViewEntity - server - libs_sv/players.lua#L180
+	---@param ent Entity? Entity to set the player's view entity to, or nothing to reset it
+	function _G.Player:setViewEntity(ent) end
+	--- getName - shared - libs_sh/players.lua#L267
+	---@return string undefined Name
+	function _G.Player:getName() end
+	--- getUnDuckSpeed - shared - libs_sh/players.lua#L148
+	---@return number undefined UnDuck Speed value
+	function _G.Player:getUnDuckSpeed() end
+	--- getDeathRagdoll - shared - libs_sh/players.lua#L489
+	---@return Entity? undefined The entity or nil if it doesn't exist
+	function _G.Player:getDeathRagdoll() end
+	--- getViewEntity - shared - libs_sh/players.lua#L402
+	---@return Entity undefined Player's current view entity
+	function _G.Player:getViewEntity() end
+	--- setArmor - server - libs_sv/players.lua#L330
 	---@param val number New armor value.
 	function _G.Player:setArmor(val) end
-	--- isUserGroup - shared - libs_sh/players.lua#L316
+	--- ignite - server - libs_sv/players.lua#L585
+	---@param length number How long the fire lasts
+	---@param radius number? (optional) How large the fire hitbox is (entity obb is the max)
+	function _G.Player:ignite(length, radius) end
+	--- inVehicle - shared - libs_sh/players.lua#L288
+	---@return boolean undefined True if player in vehicle
+	function _G.Player:inVehicle() end
+	--- resetGesture - client - libs_sh/players.lua#L611
+	---@param slot number? Optional int (Default GESTURE_SLOT.CUSTOM), the gesture slot to use. GESTURE_SLOT table values
+	function _G.Player:resetGesture(slot) end
+	--- getTimeoutSeconds - server - libs_sv/players.lua#L297
+	---@return number undefined Timeout seconds
+	function _G.Player:getTimeoutSeconds() end
+	--- equipSuit - server - libs_sv/players.lua#L379
+	function _G.Player:equipSuit() end
+	--- getTimeConnected - server - libs_sv/players.lua#L291
+	---@return number undefined Time connected
+	function _G.Player:getTimeConnected() end
+	--- keyPressed - shared - libs_sh/players.lua#L511
+	---@param key number Key to check. See IN_KEY table values.
+	---@return boolean undefined Was their key pressed.
+	function _G.Player:keyPressed(key) end
+	--- getPlayerColor - shared - libs_sh/players.lua#L448
+	---@return Vector undefined The color
+	function _G.Player:getPlayerColor() end
+	--- getFriction - shared - libs_sh/players.lua#L197
+	---@return number undefined Friction value
+	function _G.Player:getFriction() end
+	--- setPVSPoint - server - libs_sv/players.lua#L520
+	---@param ID number ID to set position of, clamped between 1 and the PVS Points limit.
+	---@param position Vector? position to set the override point to, nil to delete this point if it exists.
+	function _G.Player:setPVSPoint(ID, position) end
+	--- setCrouchedWalkSpeed - server - libs_sv/players.lua#L393
+	---@param val number New Crouch Walk speed, This is a multiplier from 0 to 1.
+	function _G.Player:setCrouchedWalkSpeed(val) end
+	--- getActiveWeapon - shared - libs_sh/players.lua#L246
+	---@return Weapon undefined The weapon
+	function _G.Player:getActiveWeapon() end
+	--- setGestureWeight - client - libs_sh/players.lua#L623
+	---@param slot number? Optional int (Default GESTURE_SLOT.CUSTOM), the gesture slot to use. GESTURE_SLOT table values
+	---@param weight number? Optional float (Default 1), the weight of the gesture. Ranging from 0-1
+	function _G.Player:setGestureWeight(slot, weight) end
+	--- getVehicle - shared - libs_sh/players.lua#L295
+	---@return Vehicle undefined Vehicle if player in vehicle or nil
+	function _G.Player:getVehicle() end
+	--- exitVehicle - server - libs_sv/players.lua#L539
+	function _G.Player:exitVehicle() end
+	--- stripAmmo - server - libs_sv/players.lua#L264
+	function _G.Player:stripAmmo() end
+	--- getSteamID - shared - libs_sh/players.lua#L352
+	---@return string undefined SteamID
+	function _G.Player:getSteamID() end
+	--- isPlayingAnimation - client - libs_sh/players.lua#L822
+	---@return boolean undefined If an animation is playing
+	function _G.Player:isPlayingAnimation() end
+	--- getAnimationProgress - client - libs_sh/players.lua#L830
+	---@return number undefined Progress ranging 0-1
+	function _G.Player:getAnimationProgress() end
+	--- getWeaponColor - shared - libs_sh/players.lua#L439
+	---@return Vector undefined The color
+	function _G.Player:getWeaponColor() end
+	--- hasGodMode - server - libs_sv/players.lua#L190
+	---@return boolean undefined True if the player has godmode
+	function _G.Player:hasGodMode() end
+	--- getUserID - shared - libs_sh/players.lua#L388
+	---@return number undefined UserID
+	function _G.Player:getUserID() end
+	--- isPlayingTaunt - shared - libs_sh/players.lua#L527
+	---@return boolean undefined Is the player taunting
+	function _G.Player:isPlayingTaunt() end
+	--- isUserGroup - shared - libs_sh/players.lua#L330
 	---@param groupName string Group to check against
 	---@return boolean undefined True if player belongs to group
 	function _G.Player:isUserGroup(groupName) end
-	--- getFriendStatus - client - libs_sh/players.lua#L538
-	---@return string undefined One of: "friend", "blocked", "none", "requested"
-	function _G.Player:getFriendStatus() end
-	--- lastHitGroup - server - libs_sv/players.lua#L268
-	---@return number undefined Hitgroup, see https://wiki.facepunch.com/gmod/Enums/HITGROUP
-	function _G.Player:lastHitGroup() end
-	--- getCrouchedWalkSpeed - shared - libs_sh/players.lua#L120
-	---@return number undefined Crouch Walk Speed value
-	function _G.Player:getCrouchedWalkSpeed() end
-	--- inVehicle - shared - libs_sh/players.lua#L274
-	---@return boolean undefined True if player in vehicle
-	function _G.Player:inVehicle() end
-	--- getAimVector - shared - libs_sh/players.lua#L239
+	--- isSpeaking - client - libs_sh/players.lua#L567
+	---@return boolean undefined Whether they are speaking and able to be heard by LocalPlayer
+	function _G.Player:isSpeaking() end
+	--- getHull - shared - libs_sh/players.lua#L533
+	---@return Vector undefined The hull mins, the lowest corner of the Player's bounding box
+	---@return Vector undefined The hull maxs, the highest corner of the Player's bounding box
+	function _G.Player:getHull() end
+	--- getEyeTrace - shared - libs_sh/players.lua#L395
+	---@return table undefined Trace data https://wiki.facepunch.com/gmod/Structures/TraceResult
+	function _G.Player:getEyeTrace() end
+	--- setAnimationActivity - client - libs_sh/players.lua#L694
+	---@param act number|string|nil Activity, nil to use the current animation sequence
+	function _G.Player:setAnimationActivity(act) end
+	--- setMaxHealth - server - libs_sv/players.lua#L359
+	---@param val number New max health value.
+	function _G.Player:setMaxHealth(val) end
+	--- setAnimationProgress - client - libs_sh/players.lua#L713
+	---@param progress number The progress of the animation. Ranging from 0-1
+	function _G.Player:setAnimationProgress(progress) end
+	--- getAimVector - shared - libs_sh/players.lua#L253
 	---@return Vector undefined Aim vector
 	function _G.Player:getAimVector() end
+	--- getSlowWalkSpeed - shared - libs_sh/players.lua#L176
+	---@return number undefined Slow Walk Speed value
+	function _G.Player:getSlowWalkSpeed() end
+	--- setMaxSpeed - server - libs_sv/players.lua#L429
+	---@param val number New Max speed.
+	function _G.Player:setMaxSpeed(val) end
+	--- kill - server - libs_sv/players.lua#L501
+	function _G.Player:kill() end
+	--- setWeaponColor - server - libs_sv/players.lua#L492
+	---@param col Vector The new color with values 0-1 in each vector component
+	function _G.Player:setWeaponColor(col) end
+	--- setAnimationBounce - client - libs_sh/players.lua#L773
+	---@param bounce boolean Should the animation bounce instead of loop?
+	function _G.Player:setAnimationBounce(bounce) end
+	--- getJumpPower - shared - libs_sh/players.lua#L190
+	---@return number undefined Jump Power value
+	function _G.Player:getJumpPower() end
+	--- isSuitEquipped - shared - libs_sh/players.lua#L127
+	---@return boolean undefined True if the player is wearing an HEV Suit
+	function _G.Player:isSuitEquipped() end
+	--- isTyping - shared - libs_sh/players.lua#L467
+	---@return boolean undefined Whether they are typing in the chat
+	function _G.Player:isTyping() end
+	--- setAmmo - server - libs_sv/players.lua#L249
+	---@param amount number The ammo value
+	---@param ammoType number|string Ammo type id or name
+	function _G.Player:setAmmo(amount, ammoType) end
+	--- getFrags - shared - libs_sh/players.lua#L239
+	---@return number undefined Amount of kills
+	function _G.Player:getFrags() end
+	--- setPos - server - libs_sv/players.lua#L546
+	---@param vec Vector New position
+	---@param revive boolean? Revive the player if they are dead
+	function _G.Player:setPos(vec, revive) end
+	--- setGravity - server - libs_sv/players.lua#L571
+	---@param multiplier number By how much to multiply the gravity. 1 is normal gravity, 0.5 is half-gravity, etc.
+	function _G.Player:setGravity(multiplier) end
+	--- setFriction - server - libs_sv/players.lua#L483
+	---@param val number New Friction.
+	function _G.Player:setFriction(val) end
+	--- getUserGroup - shared - libs_sh/players.lua#L338
+	---@return string undefined Usergroup, "user" if player has no group
+	function _G.Player:getUserGroup() end
+	--- isAdmin - shared - libs_sh/players.lua#L302
+	---@return boolean undefined True if player is admin
+	function _G.Player:isAdmin() end
+	--- isSprinting - shared - libs_sh/players.lua#L474
+	---@return boolean undefined Whether they are sprinting
+	function _G.Player:isSprinting() end
+	--- getArmor - shared - libs_sh/players.lua#L106
+	---@return number undefined Armor
+	function _G.Player:getArmor() end
+	--- isFrozen - shared - libs_sh/players.lua#L316
+	---@return boolean undefined True if player is frozen
+	function _G.Player:isFrozen() end
+	--- getPacketLoss - server - libs_sv/players.lua#L285
+	---@return number undefined Packets lost
+	function _G.Player:getPacketLoss() end
+	--- getRunSpeed - shared - libs_sh/players.lua#L169
+	---@return number undefined Run Speed value
+	function _G.Player:getRunSpeed() end
+	--- keyReleased - shared - libs_sh/players.lua#L519
+	---@param key number Key to check. See IN_KEY table values.
+	---@return boolean undefined Was their key released.
+	function _G.Player:keyReleased(key) end
+	--- setModelScale - server - libs_sv/players.lua#L165
+	---@param scale number The scale to apply, will be truncated to the first two decimal places (min 0.01, max 100)
+	function _G.Player:setModelScale(scale) end
+	--- setAnimationLoop - client - libs_sh/players.lua#L788
+	---@param loop boolean Should the animation loop?
+	function _G.Player:setAnimationLoop(loop) end
+	--- getDeaths - shared - libs_sh/players.lua#L218
+	---@return number undefined Amount of deaths
+	function _G.Player:getDeaths() end
+	--- isNoclipped - shared - libs_sh/players.lua#L232
+	---@return boolean undefined True if the player is noclipped
+	function _G.Player:isNoclipped() end
+	--- getFriendStatus - client - libs_sh/players.lua#L552
+	---@return string undefined One of: "friend", "blocked", "none", "requested"
+	function _G.Player:getFriendStatus() end
+	--- lastHitGroup - server - libs_sv/players.lua#L271
+	---@return number undefined Hitgroup, see https://wiki.facepunch.com/gmod/Enums/HITGROUP
+	function _G.Player:lastHitGroup() end
+	--- getFOV - shared - libs_sh/players.lua#L260
+	---@return number undefined Field of view as a float
+	function _G.Player:getFOV() end
+	--- setHealth - server - libs_sv/players.lua#L348
+	---@param val number New health value.
+	function _G.Player:setHealth(val) end
 	--- isAlive - shared - libs_sh/players.lua#L99
 	---@return boolean undefined True if player alive
 	function _G.Player:isAlive() end
-	--- getSteamID - shared - libs_sh/players.lua#L338
-	---@return string undefined SteamID
-	function _G.Player:getSteamID() end
-	--- playGesture - client - libs_sh/players.lua#L567
+	--- getWeapons - shared - libs_sh/players.lua#L423
+	---@return table undefined Table of weapons
+	function _G.Player:getWeapons() end
+	--- getShootPos - shared - libs_sh/players.lua#L281
+	---@return Vector undefined Shoot position
+	function _G.Player:getShootPos() end
+	--- playGesture - client - libs_sh/players.lua#L581
 	---@param animation string|number Sequence string or act number. https://wiki.facepunch.com/gmod/Enums/ACT
 	---@param loop boolean? Optional boolean (Default true), should the gesture loop
 	---@param slot number? Optional int (Default GESTURE_SLOT.CUSTOM), the gesture slot to use. GESTURE_SLOT table values
 	---@param weight number? Optional float (Default 1), the weight of the gesture. Ranging from 0-1
 	function _G.Player:playGesture(animation, loop, slot, weight) end
-	--- isFrozen - shared - libs_sh/players.lua#L302
-	---@return boolean undefined True if player is frozen
-	function _G.Player:isFrozen() end
-	--- isBot - shared - libs_sh/players.lua#L295
+	--- setAnimationTime - client - libs_sh/players.lua#L728
+	---@param time number The time of the animation in seconds. Float
+	function _G.Player:setAnimationTime(time) end
+	--- isBot - shared - libs_sh/players.lua#L309
 	---@return boolean undefined True if player is a bot
 	function _G.Player:isBot() end
-	--- getDeaths - shared - libs_sh/players.lua#L204
-	---@return number undefined Amount of deaths
-	function _G.Player:getDeaths() end
-	--- getDuckSpeed - shared - libs_sh/players.lua#L127
+	--- say - server - libs_sv/players.lua#L315
+	---@param text string The text to force the player to say
+	---@param teamOnly boolean? Team chat only?, Defaults to false.
+	function _G.Player:say(text, teamOnly) end
+	--- getDuckSpeed - shared - libs_sh/players.lua#L141
 	---@return number undefined Duck Speed value
 	function _G.Player:getDuckSpeed() end
-	--- keyReleased - shared - libs_sh/players.lua#L505
-	---@param key number Key to check. See IN_KEY table values.
-	---@return boolean undefined Was their key released.
-	function _G.Player:keyReleased(key) end
-	--- keyPressed - shared - libs_sh/players.lua#L497
-	---@param key number Key to check. See IN_KEY table values.
-	---@return boolean undefined Was their key pressed.
-	function _G.Player:keyPressed(key) end
-	--- getEntityInUse - shared - libs_sh/players.lua#L260
+	--- setDuckSpeed - server - libs_sv/players.lua#L402
+	---@param val number New Duck speed, This is a multiplier from 0 to 1.
+	function _G.Player:setDuckSpeed(val) end
+	--- getEntityInUse - shared - libs_sh/players.lua#L274
 	---@return Entity undefined Entity
 	function _G.Player:getEntityInUse() end
-	--- getPlayerColor - shared - libs_sh/players.lua#L434
-	---@return Vector undefined The color
-	function _G.Player:getPlayerColor() end
-	--- getFriction - shared - libs_sh/players.lua#L183
-	---@return number undefined Friction value
-	function _G.Player:getFriction() end
-	--- getFOV - shared - libs_sh/players.lua#L246
-	---@return number undefined Field of view as a float
-	function _G.Player:getFOV() end
-	--- getArmor - shared - libs_sh/players.lua#L106
-	---@return number undefined Armor
-	function _G.Player:getArmor() end
-	--- getUserID - shared - libs_sh/players.lua#L374
-	---@return number undefined UserID
-	function _G.Player:getUserID() end
-	--- getTeamName - shared - libs_sh/players.lua#L367
+	--- setSuitPower - server - libs_sv/players.lua#L370
+	---@param val number New suit power value.
+	function _G.Player:setSuitPower(val) end
+	--- removeSuit - server - libs_sv/players.lua#L386
+	function _G.Player:removeSuit() end
+	--- isTimingOut - server - libs_sv/players.lua#L303
+	---@return boolean undefined isTimingOut
+	function _G.Player:isTimingOut() end
+	--- isConnected - server - libs_sv/players.lua#L309
+	---@return boolean undefined True if player is connected
+	function _G.Player:isConnected() end
+	--- giveWeapon - server - libs_sv/players.lua#L196
+	---@param weapon string The class name of the weapon to give
+	---@param noAmmo boolean? Prevent giving ammo on weapon spawn?, Defaults to false.
+	---@return Weapon undefined The weapon
+	function _G.Player:giveWeapon(weapon, noAmmo) end
+	--- resetAnimation - client - libs_sh/players.lua#L685
+	function _G.Player:resetAnimation() end
+	--- getTeamName - shared - libs_sh/players.lua#L381
 	---@return string undefined Team Name
 	function _G.Player:getTeamName() end
-	--- getLadderClimbSpeed - shared - libs_sh/players.lua#L141
-	---@return number undefined Ladder Climb Speed value
-	function _G.Player:getLadderClimbSpeed() end
-	--- setCrouchedWalkSpeed - server - libs_sv/players.lua#L367
-	---@param val number New Crouch Walk speed, This is a multiplier from 0 to 1.
-	function _G.Player:setCrouchedWalkSpeed(val) end
-	--- keyDownLast - shared - libs_sh/players.lua#L489
-	---@param key number Key to check. See IN_KEY table values.
-	---@return boolean undefined Is their key down.
-	function _G.Player:keyDownLast(key) end
-	--- getActiveWeapon - shared - libs_sh/players.lua#L232
-	---@return Weapon undefined The weapon
-	function _G.Player:getActiveWeapon() end
-	--- setGestureWeight - client - libs_sh/players.lua#L609
-	---@param slot number? Optional int (Default GESTURE_SLOT.CUSTOM), the gesture slot to use. GESTURE_SLOT table values
-	---@param weight number? Optional float (Default 1), the weight of the gesture. Ranging from 0-1
-	function _G.Player:setGestureWeight(slot, weight) end
+	--- setUnDuckSpeed - server - libs_sv/players.lua#L411
+	---@param val number New UnDuck speed, This is a multiplier from 0 to 1.
+	function _G.Player:setUnDuckSpeed(val) end
+	--- voiceVolume - client - libs_sh/players.lua#L574
+	---@return number undefined Returns the players voice volume, how loud the player's voice communication currently is, as a normal number.
+	function _G.Player:voiceVolume() end
+	--- setEyeAngles - server - libs_sv/players.lua#L277
+	---@param ang Angle New angles
+	function _G.Player:setEyeAngles(ang) end
+	--- setJumpPower - server - libs_sv/players.lua#L465
+	---@param val number New Jump Power.
+	function _G.Player:setJumpPower(val) end
+	--- setStepSize - server - libs_sv/players.lua#L474
+	---@param val number New Step Size.
+	function _G.Player:setStepSize(val) end
 ---  Angle Type
 ---@class Angle
 ---@operator mul(number|Angle):Angle

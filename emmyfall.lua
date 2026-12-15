@@ -181,21 +181,21 @@ _G.bass = {}
 --- hook
 ---  Deals with hooks
 _G.hook = {}
-	--- run - shared - libs_sh/hook.lua#L732
+	--- run - shared - libs_sh/hook.lua#L734
 	---@param hookname string The hook name
 	---@param arguments ... Arguments to pass to the hook
 	---@return ... undefined returns Return result(s) of the hook ran
 	function _G.hook.run(hookname, arguments) end
-	--- add - shared - libs_sh/hook.lua#L712
+	--- add - shared - libs_sh/hook.lua#L714
 	---@param hookname hooks Name of the event
 	---@param name string Unique identifier
 	---@param func function Function to run
 	function _G.hook.add(hookname, name, func) end
-	--- remove - shared - libs_sh/hook.lua#L809
+	--- remove - shared - libs_sh/hook.lua#L811
 	---@param hookname string The hook name
 	---@param name string The unique name for this hook
 	function _G.hook.remove(hookname, name) end
-	--- runRemote - shared - libs_sh/hook.lua#L764
+	--- runRemote - shared - libs_sh/hook.lua#L766
 	---@param recipient Entity? Starfall entity to call the hook on. Nil to run on every starfall entity
 	---@param payload ... Parameters that will be passed when calling hook functions
 	---@return table undefined A list of the resultset of each called hook
@@ -571,7 +571,7 @@ _G.file = {}
 --- constraint
 ---  Library for creating and manipulating constraints.
 _G.constraint = {}
-	--- rope - server - libs_sv/constraint.lua#L340
+	--- rope - server - libs_sv/constraint.lua#L342
 	---@param index number Index of the rope constraint
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
@@ -588,13 +588,13 @@ _G.constraint = {}
 	---@param color Color? The color of the rope. Default white
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.rope(index, e1, e2, bone1, bone2, v1, v2, length, addlength, force_lim, width, materialName, rigid, color) end
-	--- setElasticLength - server - libs_sv/constraint.lua#L494
+	--- setElasticLength - server - libs_sv/constraint.lua#L496
 	---@param index number Index of the elastic constraint
 	---@param e Entity Entity that has the constraint
 	---@param length number New length of the constraint
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.setElasticLength(index, e, length) end
-	--- slider - server - libs_sv/constraint.lua#L399
+	--- slider - server - libs_sv/constraint.lua#L401
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
@@ -604,10 +604,10 @@ _G.constraint = {}
 	---@param width number? Width of the slider. Default 0
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.slider(e1, e2, bone1, bone2, v1, v2, width) end
-	--- setConstraintClean - server - libs_sv/constraint.lua#L598
+	--- setConstraintClean - server - libs_sv/constraint.lua#L600
 	---@param on boolean Whether the constraints should be cleaned or not
 	function _G.constraint.setConstraintClean(on) end
-	--- ballsocketadv - server - libs_sv/constraint.lua#L236
+	--- ballsocketadv - server - libs_sv/constraint.lua#L238
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
@@ -623,29 +623,29 @@ _G.constraint = {}
 	---@param nocollide boolean? Bool whether or not to nocollide the two entities. Default false
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.ballsocketadv(e1, e2, bone1, bone2, v1, v2, force_lim, torque_lim, minv, maxv, frictionv, rotateonly, nocollide) end
-	--- breakType - server - libs_sv/constraint.lua#L570
+	--- breakType - server - libs_sv/constraint.lua#L572
 	---@param e Entity Entity to be affected
 	---@param typename string Name of the constraint type, ie. Weld, Elastic, NoCollide, etc.
 	function _G.constraint.breakType(e, typename) end
-	--- keepupright - server - libs_sv/constraint.lua#L466
+	--- keepupright - server - libs_sv/constraint.lua#L468
 	---@param e Entity The entity
 	---@param ang Angle The upright angle
 	---@param bone number Number bone of the entity. Default 0
 	---@param lim number The strength of the constraint. Default 5000
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.keepupright(e, ang, bone, lim) end
-	--- nocollide - server - libs_sv/constraint.lua#L436
+	--- nocollide - server - libs_sv/constraint.lua#L438
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
 	---@param bone2 number? Number bone of the second entity. Default 0
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.nocollide(e1, e2, bone1, bone2) end
-	--- getTable - server - libs_sv/constraint.lua#L585
+	--- getTable - server - libs_sv/constraint.lua#L587
 	---@param ent Entity The entity
 	---@return table undefined Table of tables containing constraint information
 	function _G.constraint.getTable(ent) end
-	--- ballsocket - server - libs_sv/constraint.lua#L197
+	--- ballsocket - server - libs_sv/constraint.lua#L199
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
@@ -658,19 +658,19 @@ _G.constraint = {}
 	function _G.constraint.ballsocket(e1, e2, bone1, bone2, pos, force_lim, torque_lim, nocollide) end
 	--- removeAll - server - libs_sv/constraint.lua#L81
 	function _G.constraint.removeAll() end
-	--- constraintsLeft - server - libs_sv/constraint.lua#L604
+	--- constraintsLeft - server - libs_sv/constraint.lua#L606
 	---@return number undefined Number of constraints able to be spawned
 	function _G.constraint.constraintsLeft() end
-	--- setElasticDamping - server - libs_sv/constraint.lua#L516
+	--- setElasticDamping - server - libs_sv/constraint.lua#L518
 	---@param index number Index of the elastic constraint
 	---@param e Entity Entity that has the elastic
 	---@param damping number New Damping value of the elastic
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.setElasticDamping(index, e, damping) end
-	--- breakAll - server - libs_sv/constraint.lua#L560
+	--- breakAll - server - libs_sv/constraint.lua#L562
 	---@param e Entity Entity to remove the constraints from
 	function _G.constraint.breakAll(e) end
-	--- axis - server - libs_sv/constraint.lua#L151
+	--- axis - server - libs_sv/constraint.lua#L153
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
@@ -684,7 +684,7 @@ _G.constraint = {}
 	---@param laxis Vector? Optional second position of the constraint, same as v2 but local to e1
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.axis(e1, e2, bone1, bone2, v1, v2, force_lim, torque_lim, friction, nocollide, laxis) end
-	--- weld - server - libs_sv/constraint.lua#L117
+	--- weld - server - libs_sv/constraint.lua#L119
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
 	---@param bone1 number? Number bone of the first entity. Default 0
@@ -693,13 +693,13 @@ _G.constraint = {}
 	---@param nocollide boolean? Bool whether or not to nocollide the two entities. Default false
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.weld(e1, e2, bone1, bone2, force_lim, nocollide) end
-	--- setElasticConstant - server - libs_sv/constraint.lua#L538
+	--- setElasticConstant - server - libs_sv/constraint.lua#L540
 	---@param index number Index of the elastic constraint
 	---@param e Entity Entity that has the elastic
 	---@param constant number New constant value of the elastic
 	---@return Constraint undefined The constraint entity
 	function _G.constraint.setElasticConstant(index, e, constant) end
-	--- elastic - server - libs_sv/constraint.lua#L285
+	--- elastic - server - libs_sv/constraint.lua#L287
 	---@param index number Index of the elastic constraint
 	---@param e1 Entity The first entity
 	---@param e2 Entity The second entity
@@ -3200,94 +3200,94 @@ _G.hologram = {}
 --- bit
 ---  Bit library http://wiki.facepunch.com/gmod/Category:bit
 _G.bit = {}
-	--- rol - shared - libs_sh/bit.lua#L614
+	--- rol - shared - libs_sh/bit.lua#L617
 	---@param value number The value to be manipulated.
 	---@param shiftCount number Amounts of bits to rotate left by.
 	---@return number undefined Left rotated value
 	function _G.bit.rol(value, shiftCount) end
-	--- arshift - shared - libs_sh/bit.lua#L567
+	--- arshift - shared - libs_sh/bit.lua#L570
 	---@param value number The value to be manipulated.
 	---@param shiftCount number Amount of bits to shift
 	---@return number undefined shiftedValue
 	function _G.bit.arshift(value, shiftCount) end
-	--- compress - shared - libs_sh/bit.lua#L683
+	--- compress - shared - libs_sh/bit.lua#L686
 	---@param s string String to compress
 	---@return string? undefined Compressed string, or nil if compression failed
 	function _G.bit.compress(s) end
-	--- bnot - shared - libs_sh/bit.lua#L581
+	--- bnot - shared - libs_sh/bit.lua#L584
 	---@param value number The value to be inverted.
 	---@return number undefined Return value of bitwise not operation
 	function _G.bit.bnot(value) end
-	--- lshift - shared - libs_sh/bit.lua#L607
+	--- lshift - shared - libs_sh/bit.lua#L610
 	---@param value number The value to be manipulated.
 	---@param shiftCount number Amounts of bits to shift left by.
 	---@return number undefined Return of bitwise lshift operation
 	function _G.bit.lshift(value, shiftCount) end
-	--- stringstream - shared - libs_sh/bit.lua#L649
+	--- stringstream - shared - libs_sh/bit.lua#L652
 	---@param stream string? String to set the initial buffer to (default "")
 	---@param i number? The initial buffer pointer (default 1)
 	---@param endian string? The endianness of number types. "big" or "little" (default "little")
 	---@return StringStream undefined StringStream object
 	function _G.bit.stringstream(stream, i, endian) end
-	--- sha256 - shared - libs_sh/bit.lua#L730
+	--- sha256 - shared - libs_sh/bit.lua#L733
 	---@param s string The string to calculate the checksum of.
 	---@return string undefined The SHA-256 hex string of the checksum.
 	function _G.bit.sha256(s) end
-	--- stringToTable - shared - libs_sh/bit.lua#L675
+	--- stringToTable - shared - libs_sh/bit.lua#L678
 	---@param s string The serialized string data
 	---@return table undefined The deserialized table
 	function _G.bit.stringToTable(s) end
-	--- sha1 - shared - libs_sh/bit.lua#L741
+	--- sha1 - shared - libs_sh/bit.lua#L744
 	---@param s string The string to calculate the checksum of.
 	---@return string undefined The SHA-1 hex string of the checksum.
 	function _G.bit.sha1(s) end
-	--- bor - shared - libs_sh/bit.lua#L587
+	--- bor - shared - libs_sh/bit.lua#L590
 	---@param value1 number The first value.
 	---@param Extra ...number values to be evaluated. (must all be numbers)
 	---@return number undefined The bitwise OR result between all numbers.
 	function _G.bit.bor(value1, Extra) end
-	--- md5 - shared - libs_sh/bit.lua#L719
+	--- md5 - shared - libs_sh/bit.lua#L722
 	---@param s string The string to calculate the checksum of.
 	---@return string undefined The MD5 hex string of the checksum.
 	function _G.bit.md5(s) end
-	--- bswap - shared - libs_sh/bit.lua#L594
+	--- bswap - shared - libs_sh/bit.lua#L597
 	---@param value number The value to be byte swapped.
 	---@return number undefined Bit swapped value
 	function _G.bit.bswap(value) end
-	--- tableToString - shared - libs_sh/bit.lua#L667
+	--- tableToString - shared - libs_sh/bit.lua#L670
 	---@param t table The table to serialize
 	---@return string undefined Serialized data
 	function _G.bit.tableToString(t) end
-	--- ror - shared - libs_sh/bit.lua#L621
+	--- ror - shared - libs_sh/bit.lua#L624
 	---@param value number The value to be manipulated.
 	---@param shiftCount number Amounts of bits to rotate right by.
 	---@return number undefined Right rotated value
 	function _G.bit.ror(value, shiftCount) end
-	--- rshift - shared - libs_sh/bit.lua#L628
+	--- rshift - shared - libs_sh/bit.lua#L631
 	---@param value number The value to be manipulated.
 	---@param shiftCount number Amounts of bits to shift right by.
 	---@return number undefined Right shifted value
 	function _G.bit.rshift(value, shiftCount) end
-	--- bxor - shared - libs_sh/bit.lua#L600
+	--- bxor - shared - libs_sh/bit.lua#L603
 	---@param value number The value to be manipulated.
 	---@param otherValues ...number Values to bit xor with. Optional.
 	---@return number undefined Return value of bitwiseXOr operation
 	function _G.bit.bxor(value, otherValues) end
-	--- tobit - shared - libs_sh/bit.lua#L635
+	--- tobit - shared - libs_sh/bit.lua#L638
 	---@param value number The value to be normalized.
 	---@return number undefined Bit swapped value
 	function _G.bit.tobit(value) end
-	--- tohex - shared - libs_sh/bit.lua#L641
+	--- tohex - shared - libs_sh/bit.lua#L644
 	---@param value number The value to be normalized.
 	---@param digits number? The number of digits. Optional. (default 8)
 	---@return string undefined Hex string.
 	function _G.bit.tohex(value, digits) end
-	--- decompress - shared - libs_sh/bit.lua#L694
+	--- decompress - shared - libs_sh/bit.lua#L697
 	---@param s string String to decompress
 	---@param maxSize number? Maximum allowed size of decompressed data
 	---@return string? undefined Decompressed string, or nil if decompression failed
 	function _G.bit.decompress(s, maxSize) end
-	--- band - shared - libs_sh/bit.lua#L574
+	--- band - shared - libs_sh/bit.lua#L577
 	---@param value number The value to be manipulated.
 	---@param otherValues ...number Values bit to perform bitwise "and" with. Optional.
 	---@return number undefined Result of bitwise "and" operation.
@@ -7799,95 +7799,95 @@ _G.Light = {}
 ---  StringStream type
 ---@class StringStream
 _G.StringStream = {}
-	--- writeInt32 - shared - libs_sh/bit.lua#L474
+	--- writeInt32 - shared - libs_sh/bit.lua#L477
 	---@param x number Int32 to write
 	function _G.StringStream:writeInt32(x) end
-	--- writeEntity - shared - libs_sh/bit.lua#L520
+	--- writeEntity - shared - libs_sh/bit.lua#L523
 	---@param e Entity The entity to be written
 	function _G.StringStream:writeEntity(e) end
-	--- readUInt32 - shared - libs_sh/bit.lua#L349
+	--- readUInt32 - shared - libs_sh/bit.lua#L352
 	---@return number undefined UInt32 at this position
 	function _G.StringStream:readUInt32() end
-	--- readUInt16 - shared - libs_sh/bit.lua#L338
+	--- readUInt16 - shared - libs_sh/bit.lua#L341
 	---@return number undefined UInt16 at this position
 	function _G.StringStream:readUInt16() end
-	--- read - shared - libs_sh/bit.lua#L224
+	--- read - shared - libs_sh/bit.lua#L227
 	---@param length number How many bytes to read
 	---@return string undefined A string containing the bytes
 	function _G.StringStream:read(length) end
-	--- writeFloat - shared - libs_sh/bit.lua#L493
+	--- writeFloat - shared - libs_sh/bit.lua#L496
 	---@param x number The float to write (32-bit)
 	function _G.StringStream:writeFloat(x) end
-	--- seek - shared - libs_sh/bit.lua#L254
+	--- seek - shared - libs_sh/bit.lua#L257
 	---@param pos number Position to seek to
 	function _G.StringStream:seek(pos) end
-	--- getString - shared - libs_sh/bit.lua#L550
+	--- getString - shared - libs_sh/bit.lua#L553
 	---@return string undefined The buffer as a string
 	function _G.StringStream:getString() end
-	--- readEntity - shared - libs_sh/bit.lua#L530
+	--- readEntity - shared - libs_sh/bit.lua#L533
 	---@param callback function? (Client only) optional callback to be ran whenever the entity becomes valid; returns nothing if this is used. The callback passes the entity if it succeeds or nil if it fails.
 	---@return Entity undefined The entity that was read
 	function _G.StringStream:readEntity(callback) end
-	--- writeDouble - shared - libs_sh/bit.lua#L503
+	--- writeDouble - shared - libs_sh/bit.lua#L506
 	---@param x number The double to write (64-bit)
 	function _G.StringStream:writeDouble(x) end
-	--- tell - shared - libs_sh/bit.lua#L309
+	--- tell - shared - libs_sh/bit.lua#L312
 	---@return number undefined The buffer position
 	function _G.StringStream:tell() end
-	--- writeUInt32 - shared - libs_sh/bit.lua#L487
+	--- writeUInt32 - shared - libs_sh/bit.lua#L490
 	---@param x number UInt32 to write
 	function _G.StringStream:writeUInt32(x) end
-	--- readInt8 - shared - libs_sh/bit.lua#L360
+	--- readInt8 - shared - libs_sh/bit.lua#L363
 	---@return number undefined Int8 at this position
 	function _G.StringStream:readInt8() end
-	--- readFloat - shared - libs_sh/bit.lua#L384
+	--- readFloat - shared - libs_sh/bit.lua#L387
 	---@return number undefined Float at this position (32-bit)
 	function _G.StringStream:readFloat() end
-	--- readInt16 - shared - libs_sh/bit.lua#L368
+	--- readInt16 - shared - libs_sh/bit.lua#L371
 	---@return number undefined Int16 at this position
 	function _G.StringStream:readInt16() end
 	--- setEndian - shared - libs_sh/bit.lua#L179
 	---@param endian string The endianness of number types. "big" or "little" (default "little")
 	function _G.StringStream:setEndian(endian) end
-	--- writeUInt8 - shared - libs_sh/bit.lua#L449
+	--- writeUInt8 - shared - libs_sh/bit.lua#L452
 	---@param x number UInt8 to write
 	function _G.StringStream:writeUInt8(x) end
-	--- readUInt8 - shared - libs_sh/bit.lua#L329
+	--- readUInt8 - shared - libs_sh/bit.lua#L332
 	---@return number undefined UInt8 at this position
 	function _G.StringStream:readUInt8() end
-	--- writeInt16 - shared - libs_sh/bit.lua#L455
+	--- writeInt16 - shared - libs_sh/bit.lua#L458
 	---@param x number Int16 to write
 	function _G.StringStream:writeInt16(x) end
-	--- writeInt8 - shared - libs_sh/bit.lua#L441
+	--- writeInt8 - shared - libs_sh/bit.lua#L444
 	---@param x number Int8 to write
 	function _G.StringStream:writeInt8(x) end
-	--- readString - shared - libs_sh/bit.lua#L435
+	--- readString - shared - libs_sh/bit.lua#L438
 	---@return string undefined The string of bytes read
 	function _G.StringStream:readString() end
-	--- size - shared - libs_sh/bit.lua#L319
+	--- size - shared - libs_sh/bit.lua#L322
 	---@return number undefined The buffer size
 	function _G.StringStream:size() end
-	--- readDouble - shared - libs_sh/bit.lua#L394
+	--- readDouble - shared - libs_sh/bit.lua#L397
 	---@return number undefined Double at this position (64-bit)
 	function _G.StringStream:readDouble() end
-	--- readInt32 - shared - libs_sh/bit.lua#L376
+	--- readInt32 - shared - libs_sh/bit.lua#L379
 	---@return number undefined Int32 at this position
 	function _G.StringStream:readInt32() end
-	--- skip - shared - libs_sh/bit.lua#L272
+	--- skip - shared - libs_sh/bit.lua#L275
 	---@param length number The offset
 	function _G.StringStream:skip(length) end
-	--- writeString - shared - libs_sh/bit.lua#L513
+	--- writeString - shared - libs_sh/bit.lua#L516
 	---@param str string The string of bytes to write
 	function _G.StringStream:writeString(str) end
-	--- readUntil - shared - libs_sh/bit.lua#L404
+	--- readUntil - shared - libs_sh/bit.lua#L407
 	---@param byte number The byte to read until (in number form)
 	---@param trim boolean Return without the 'read to' byte
 	---@return string undefined The string of bytes read
 	function _G.StringStream:readUntil(byte, trim) end
-	--- write - shared - libs_sh/bit.lua#L191
+	--- write - shared - libs_sh/bit.lua#L194
 	---@param data string A string of data to write
 	function _G.StringStream:write(data) end
-	--- writeUInt16 - shared - libs_sh/bit.lua#L468
+	--- writeUInt16 - shared - libs_sh/bit.lua#L471
 	---@param x number UInt16 to write
 	function _G.StringStream:writeUInt16(x) end
 ---  Quaternion type. Recently reworked, for full changelist visit: https://github.com/thegrb93/StarfallEx/pull/953
